@@ -8,21 +8,36 @@
 
 ## Pi Terminal Suite
 
-Four focused MIT-licensed packages on [npm](https://www.npmjs.com/~jason-zeros) for [Pi Coding Agent](https://github.com/earendil-works/pi-coding-agent) (`TypeScript` · **21,000+ total npm downloads** · **`174/174` automated tests passing**). Each package mounts to its own terminal slot (`aboveEditor`, runtime tool/skill orchestration, `belowEditor`, and `status-only` footer) so they run side by side without layout conflicts.
+Five focused MIT-licensed packages on [npm](https://www.npmjs.com/~jason-zeros) for [Pi Coding Agent](https://github.com/earendil-works/pi-coding-agent) and MCP clients (`TypeScript` · **27,500+ total npm downloads** · **`185/185` automated tests passing**). The four Pi extensions each mount to their own terminal slot (`aboveEditor`, runtime tool/skill orchestration, `belowEditor`, and `status-only` footer) so they run side by side without layout conflicts, and `lingual-mcp` exposes the same mode engine to any MCP client.
 
 ```bash
 pi install npm:pi-lingual
 pi install npm:toolflow
 pi install npm:pi-anchor
 pi install npm:pi-tui-status-beautifier
+npx -y lingual-mcp
 ```
 
 | Package | Registry & Total Downloads | Architecture & Scope | Verified Tests |
 | :--- | :--- | :--- | :--- |
 | **[`pi-lingual`](https://github.com/3ZEROS12/pi-lingual)** | [![npm](https://img.shields.io/npm/v/pi-lingual?color=blue&label=npm)](https://www.npmjs.com/package/pi-lingual) [![downloads](https://img.shields.io/npm/dt/pi-lingual?color=22c55e&label=downloads)](https://www.npmjs.com/package/pi-lingual) | **`aboveEditor` Bilingual HUD & Prompt Rewriter**: Turns model wait time into a compact `<= 9`-line `[Spoken]` + `[Written]` + vocab sidecar (`Alt+C`), rewrites drafts into technical English keeping code blocks intact (`Alt+R`), and exposes `/lingual` hub + `lingual_config` agent tool. | `125/125` pass |
-| **[`toolflow`](https://github.com/3ZEROS12/toolflow)** | [![npm](https://img.shields.io/npm/v/toolflow?color=blue&label=npm)](https://www.npmjs.com/package/toolflow) [![downloads](https://img.shields.io/npm/dt/toolflow?color=22c55e&label=downloads)](https://www.npmjs.com/package/toolflow) | **Skill & Tool Synergy Orchestrator**: Auto-discovers installed tools, Skills, and MCP servers, composes staged pipelines (`/toolflow compose`), wakes deferred tools on demand (`/toolflow activate`), and provides agent controls (`status` / `on` / `off` / `activate`). | `13/13` pass |
-| **[`pi-tui-status-beautifier`](https://github.com/3ZEROS12/pi-tui-status-beautifier)** | [![npm](https://img.shields.io/npm/v/pi-tui-status-beautifier?color=blue&label=npm)](https://www.npmjs.com/package/pi-tui-status-beautifier) [![downloads](https://img.shields.io/npm/dt/pi-tui-status-beautifier?color=22c55e&label=downloads)](https://www.npmjs.com/package/pi-tui-status-beautifier) | **`status-only` Footer Engine**: Normalizes extension badges into `4` font-safe presets (`claude`, `stream`, `nord`, `glow`), adds an opt-in Pi 1.7 telemetry footer (`/beautify footer on`), folds idle badges into `(+N idle)` on `<80`-col splits, and avoids sync disk reads on redraws. | `24/24` pass |
+| **[`toolflow`](https://github.com/3ZEROS12/toolflow)** | [![npm](https://img.shields.io/npm/v/toolflow?color=blue&label=npm)](https://www.npmjs.com/package/toolflow) [![downloads](https://img.shields.io/npm/dt/toolflow?color=22c55e&label=downloads)](https://www.npmjs.com/package/toolflow) | **Skill & Tool Synergy Orchestrator**: Auto-discovers installed tools, Skills, MCP servers, and connecting pending namespaces, composes staged pipelines (`/toolflow compose`), wakes deferred tools on demand (`/toolflow activate`), and provides agent controls (`status` / `on` / `off` / `activate`). | `16/16` pass |
+| **[`pi-tui-status-beautifier`](https://github.com/3ZEROS12/pi-tui-status-beautifier)** | [![npm](https://img.shields.io/npm/v/pi-tui-status-beautifier?color=blue&label=npm)](https://www.npmjs.com/package/pi-tui-status-beautifier) [![downloads](https://img.shields.io/npm/dt/pi-tui-status-beautifier?color=22c55e&label=downloads)](https://www.npmjs.com/package/pi-tui-status-beautifier) | **`status-only` Footer Engine**: Normalizes extension badges into `4` font-safe presets (`claude`, `stream`, `nord`, `glow`), adds an opt-in Pi 1.10+ telemetry footer with Pi 1.7–1.10 parity (`/beautify footer on`), folds idle badges into `(+N idle)` on `<80`-col splits, and avoids sync disk reads on redraws. | `24/24` pass |
 | **[`pi-anchor`](https://github.com/3ZEROS12/anchor)** | [![npm](https://img.shields.io/npm/v/pi-anchor?color=blue&label=npm)](https://www.npmjs.com/package/pi-anchor) [![downloads](https://img.shields.io/npm/dt/pi-anchor?color=22c55e&label=downloads)](https://www.npmjs.com/package/pi-anchor) | **`belowEditor` Sticky Notes & Session Bookmarks**: Captures `pin:` notes at `0ms` into workspace-isolated `~/.anchor/state.json` (zero `git status` noise), tracks `[k/n]` checklists, folds via `Alt+A`, and resumes original `.jsonl` sessions via `/anchor back`. | `12/12` pass |
+| **[`lingual-mcp`](https://github.com/3ZEROS12/lingual-mcp)** | [![npm](https://img.shields.io/npm/v/lingual-mcp?color=blue&label=npm)](https://www.npmjs.com/package/lingual-mcp) [![downloads](https://img.shields.io/npm/dt/lingual-mcp?color=22c55e&label=downloads)](https://www.npmjs.com/package/lingual-mcp) | **MCP Bridge for `pi-lingual`**: Exposes the same mode engine over stdio as MCP tools (`lingual_transform_spec`, `lingual_bilingual_companion`, `lingual_prompt_template`) and prompts (`spec_prompt`, `conventional_commit`) for Claude Code, Cursor, Windsurf, and other MCP clients; works keyless via compiled prompts or with an OpenAI-compatible endpoint. | `8/8` pass |
+
+---
+
+## TypeScene
+
+**[TypeScene](https://github.com/3ZEROS12/TypeScene)** (`Nuxt 4` · `Vue 3` · `TypeScript` · GPL-3.0) — a typing-based English vocabulary trainer rebuilt from TypeWords, offered as an installable online PWA and a no-setup Windows portable build.
+
+- **Online PWA**: open [3zeros12.github.io/TypeScene](https://3zeros12.github.io/TypeScene/) and install it from the browser for offline use.
+- **Windows portable release**: download `TypeScene-win-portable.zip` from [Releases](https://github.com/3ZEROS12/TypeScene/releases) and run `TypeScene.exe` without installing Node.js.
+- **FSRS-6 memory curve**: day-stable scheduling with anti-avalanche fuzz, retrieval-probability-prioritized reviews, and a 7-day review planner.
+- **Scenario blind-typing**: real-life dialogue scenes with tone branches, literal-translation comparisons, and reusable phrasing patterns.
+- **Root breakdown**: high-frequency senses pinned above folded rare meanings, with word-root decomposition and word-family links across dictionaries.
+- **ECDICT lookup**: article glosses and click-to-look-up use a lookup index generated from MIT-licensed [ECDICT](https://github.com/skywind3000/ECDICT).
 
 ---
 

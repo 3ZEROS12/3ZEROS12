@@ -8,21 +8,36 @@
 
 ## Pi 终端套件（Pi Terminal Suite）
 
-发布在 [npm](https://www.npmjs.com/~jason-zeros) 上的四个 MIT 开源插件，专为 [Pi Coding Agent](https://github.com/earendil-works/pi-coding-agent) 设计（`TypeScript` · **累计超过 21,000 次 npm 下载** · **`174/174` 项自动化测试通过**）。四个插件各自挂载在独立的终端交互槽位（`aboveEditor`、运行时工具与 Skill 协同、`belowEditor`、`status-only` 底栏），同时开启也互不打架。
+发布在 [npm](https://www.npmjs.com/~jason-zeros) 上的五个 MIT 开源包，其中四个是面向 [Pi Coding Agent](https://github.com/earendil-works/pi-coding-agent) 的插件，另一个是面向 MCP 客户端的桥接服务（`TypeScript` · **累计超过 27,500 次 npm 下载** · **`185/185` 项自动化测试通过**）。四个 Pi 插件各自挂载在独立的终端交互槽位（`aboveEditor`、运行时工具与 Skill 协同、`belowEditor`、`status-only` 底栏），同时开启也互不打架；`lingual-mcp` 则把同一套模式引擎开放给任意 MCP 客户端。
 
 ```bash
 pi install npm:pi-lingual
 pi install npm:toolflow
 pi install npm:pi-anchor
 pi install npm:pi-tui-status-beautifier
+npx -y lingual-mcp
 ```
 
 | 插件 | 版本与累计下载量 | 核心设计与覆盖场景 | 测试验证 |
 | :--- | :--- | :--- | :--- |
 | **[`pi-lingual`](https://github.com/3ZEROS12/pi-lingual)** | [![npm](https://img.shields.io/npm/v/pi-lingual?color=blue&label=npm)](https://www.npmjs.com/package/pi-lingual) [![downloads](https://img.shields.io/npm/dt/pi-lingual?color=22c55e&label=downloads)](https://www.npmjs.com/package/pi-lingual) | **`aboveEditor` 双语伴学视窗与提示词转写**：把等待模型响应的空白时间变成 `<= 9` 行的双语视窗（`[Spoken]` 口语 + `[Written]` 书面 + 核心词汇，`Alt+C`），支持 `Alt+R` 原位转写英文并完整保留代码块，并提供 `/lingual` 控制台与 `lingual_config` Agent 工具。 | `125/125` 通过 |
-| **[`toolflow`](https://github.com/3ZEROS12/toolflow)** | [![npm](https://img.shields.io/npm/v/toolflow?color=blue&label=npm)](https://www.npmjs.com/package/toolflow) [![downloads](https://img.shields.io/npm/dt/toolflow?color=22c55e&label=downloads)](https://www.npmjs.com/package/toolflow) | **Skill 与工具协同编排器**：自动盘点当前环境已安装的 Tools、Skills 与 MCP 服务，按任务编排多阶段调用链（`/toolflow compose`），支持按需唤醒沉睡的 `deferred` 工具（`/toolflow activate`），并开放 Agent 自控工具（`status` / `on` / `off` / `activate`）。 | `13/13` 通过 |
-| **[`pi-tui-status-beautifier`](https://github.com/3ZEROS12/pi-tui-status-beautifier)** | [![npm](https://img.shields.io/npm/v/pi-tui-status-beautifier?color=blue&label=npm)](https://www.npmjs.com/package/pi-tui-status-beautifier) [![downloads](https://img.shields.io/npm/dt/pi-tui-status-beautifier?color=22c55e&label=downloads)](https://www.npmjs.com/package/pi-tui-status-beautifier) | **`status-only` 底栏排版引擎**：内置 `4` 套跨终端字体安全的配色预设（`claude`、`stream`、`nord`、`glow`），提供可选的 Pi 1.7 双行统计页脚（`/beautify footer on`），窄分屏（`<80` 列）自动将闲置徽标折叠为 `(+N idle)`，重绘循环零同步磁盘读取。 | `24/24` 通过 |
+| **[`toolflow`](https://github.com/3ZEROS12/toolflow)** | [![npm](https://img.shields.io/npm/v/toolflow?color=blue&label=npm)](https://www.npmjs.com/package/toolflow) [![downloads](https://img.shields.io/npm/dt/toolflow?color=22c55e&label=downloads)](https://www.npmjs.com/package/toolflow) | **Skill 与工具协同编排器**：自动盘点当前环境已安装的 Tools、Skills、MCP 服务以及正在连接中的 pending namespaces，按任务编排多阶段调用链（`/toolflow compose`），支持按需唤醒沉睡的 `deferred` 工具（`/toolflow activate`），并开放 Agent 自控工具（`status` / `on` / `off` / `activate`）。 | `16/16` 通过 |
+| **[`pi-tui-status-beautifier`](https://github.com/3ZEROS12/pi-tui-status-beautifier)** | [![npm](https://img.shields.io/npm/v/pi-tui-status-beautifier?color=blue&label=npm)](https://www.npmjs.com/package/pi-tui-status-beautifier) [![downloads](https://img.shields.io/npm/dt/pi-tui-status-beautifier?color=22c55e&label=downloads)](https://www.npmjs.com/package/pi-tui-status-beautifier) | **`status-only` 底栏排版引擎**：内置 `4` 套跨终端字体安全的配色预设（`claude`、`stream`、`nord`、`glow`），提供可选的 Pi 1.10+ 双行统计页脚并兼容 Pi 1.7–1.10（`/beautify footer on`），窄分屏（`<80` 列）自动将闲置徽标折叠为 `(+N idle)`，重绘循环零同步磁盘读取。 | `24/24` 通过 |
 | **[`pi-anchor`](https://github.com/3ZEROS12/anchor)** | [![npm](https://img.shields.io/npm/v/pi-anchor?color=blue&label=npm)](https://www.npmjs.com/package/pi-anchor) [![downloads](https://img.shields.io/npm/dt/pi-anchor?color=22c55e&label=downloads)](https://www.npmjs.com/package/pi-anchor) | **`belowEditor` 跨会话便签与对话现场定位**：输入 `pin:` 在 `0ms` 写入按工作区隔离的 `~/.anchor/state.json`（不污染 `git status`），支持 `[k/n]` 清单推进与 `Alt+A` 停靠栏折叠，并可通过 `/anchor back` 一键切回原始 `.jsonl` 会话。 | `12/12` 通过 |
+| **[`lingual-mcp`](https://github.com/3ZEROS12/lingual-mcp)** | [![npm](https://img.shields.io/npm/v/lingual-mcp?color=blue&label=npm)](https://www.npmjs.com/package/lingual-mcp) [![downloads](https://img.shields.io/npm/dt/lingual-mcp?color=22c55e&label=downloads)](https://www.npmjs.com/package/lingual-mcp) | **`pi-lingual` 的 MCP 桥接服务**：通过 stdio 向 Claude Code、Cursor、Windsurf 等 MCP 客户端暴露同一套模式引擎的工具（`lingual_transform_spec`、`lingual_bilingual_companion`、`lingual_prompt_template`）与提示词（`spec_prompt`、`conventional_commit`）；无密钥时回退为编译后的系统提示词，也可配置 OpenAI 兼容端点。 | `8/8` 通过 |
+
+---
+
+## TypeScene
+
+**[TypeScene](https://github.com/3ZEROS12/TypeScene)**（`Nuxt 4` · `Vue 3` · `TypeScript` · GPL-3.0）——基于 TypeWords 重构的打字学英语工具，提供可安装的在线 PWA 与免环境的 Windows 绿色便携版。
+
+- **在线体验**：打开 [3zeros12.github.io/TypeScene](https://3zeros12.github.io/TypeScene/)，可从浏览器安装为独立应用并离线使用。
+- **Windows 便携版**：前往 [Releases](https://github.com/3ZEROS12/TypeScene/releases) 下载 `TypeScene-win-portable.zip`，解压后双击 `TypeScene.exe` 即可使用，无需安装 Node.js。
+- **FSRS-6 记忆曲线**：按天稳定调度并加入防雪崩抖动，按提取概率 `R` 优先复习最易遗忘的单词，内置 7 天复习规划页。
+- **情景口语盲打**：贴近日常交锋的多幕情景对话，提供多档语气分支、字面直译对照与可泛化的换句公式。
+- **词根拆解**：高频释义置顶、冷门义折叠，并在释义下方展示词根拆解与跨词书同族词线索。
+- **ECDICT 查词支持**：文章行间生词提示与点击查词使用基于 MIT 许可 [ECDICT](https://github.com/skywind3000/ECDICT) 重新生成的查词索引。
 
 ---
 
